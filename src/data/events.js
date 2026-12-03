@@ -1,0 +1,268 @@
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
+
+/**
+ * Computes a clean upcoming timestamp relative to initial load so
+ * all event countdowns stay live and realistic.
+ */
+function futureTimestamp({ days = 0, hours = 0, minute = 0 }) {
+  const base = new Date();
+  base.setSeconds(0, 0);
+  const target = new Date(base.getTime() + days * DAY + hours * HOUR);
+  target.setMinutes(minute);
+  return target.getTime();
+}
+
+export const CATEGORIES = [
+  { id: 'all', label: 'Barchasi' },
+  { id: 'konsert', label: 'Konsert' },
+  { id: 'seminar', label: 'Seminar' },
+  { id: 'hackathon', label: 'Hackathon' },
+  { id: 'masterklass', label: 'Master-klass' },
+  { id: 'networking', label: 'Ko‘rgazma & Networking' },
+];
+
+export const EVENTS = [
+  {
+    id: 'evt-uz-ai-hackathon',
+    title: 'Tashkent AI & FinTech Hackathon 2026',
+    category: 'hackathon',
+    categoryLabel: 'Hackathon',
+    format: 'Offline',
+    city: 'Toshkent',
+    venue: 'IT Park Uzbekistan, Bino 2',
+    speaker: 'Mentorlar: Payme, Uzum & Epam jamoalari',
+    organizer: 'IT Park & Digital Hub',
+    price: 0,
+    capacity: 180,
+    registeredCount: 146,
+    featured: true,
+    startTime: futureTimestamp({ days: 2, hours: 4, minute: 0 }),
+    durationText: '48 soat • Jamoaviy (2–4 kishi)',
+    theme: 'hackathon',
+    description:
+      'Sun’iy intellekt, to‘lov tizimlari va aqlli shahar yechimlari bo‘yicha 48 soatlik intensiv hackathon. Umumiy sovrin jamg‘armasi 120 million so‘m.',
+    highlights: [
+      '120 mln so‘m sovrin jamg‘armasi va akseleratsiya imkoniyati',
+      '24/7 mentorlik sessiyalari, bepul kofe va ovqatlanish',
+      'Eng yaxshi 3 ta jamoaga ish taklifi va grant',
+    ],
+    agenda: [
+      { time: '09:30', title: 'Ro‘yxatdan o‘tish va jamoalarni shakllantirish' },
+      { time: '11:00', title: 'Ochilish marosimi va muammolar taqdimoti' },
+      { time: '13:00', title: 'Kodlash bosqichi boshlanishi & mentorlik' },
+      { time: '2-kun 16:00', title: 'Demo Day: hakamlar oldida himoya' },
+    ],
+  },
+  {
+    id: 'evt-simfonik-kecha',
+    title: 'Tungi Toshkent: Zamonaviy Simfonik & Elektronika Kecha',
+    category: 'konsert',
+    categoryLabel: 'Konsert',
+    format: 'Offline',
+    city: 'Toshkent',
+    venue: 'Humo Arena, Katta zal',
+    speaker: 'Milliy Simfonik Orkestr & DJ Alisher',
+    organizer: 'StageLive Uzbekistan',
+    price: 180000,
+    capacity: 1200,
+    registeredCount: 1095,
+    featured: false,
+    startTime: futureTimestamp({ days: 0, hours: 5, minute: 30 }),
+    durationText: '2.5 soat • Jonli ijro',
+    theme: 'konsert',
+    description:
+      'Klassik simfonik orkestr va zamonaviy elektron musiqa uyg‘unligidagi unutilmas audio-vizual konsert dasturi.',
+    highlights: [
+      '60 nafar sozandadan iborat jonli simfonik orkestr',
+      '360° yorug‘lik installyatsiyasi va lazer shou',
+      'VIP mehmonlar uchun sahna orti foto-zona',
+    ],
+    agenda: [
+      { time: '18:30', title: 'Eshiklar ochilishi va foye musiqasi' },
+      { time: '19:30', title: '1-bo‘lim: Neoklassik premyeralar' },
+      { time: '20:45', title: '2-bo‘lim: Orkestr va elektron set kolaboratsiyasi' },
+    ],
+  },
+  {
+    id: 'evt-product-seminar',
+    title: 'Product Management 2026: G‘oyadan 1M Foydalanuvchigacha',
+    category: 'seminar',
+    categoryLabel: 'Seminar',
+    format: 'Offline',
+    city: 'Toshkent',
+    venue: 'Tashkent City Congress Hall',
+    speaker: 'Dilshod Karimov, Aziza Tursunova',
+    organizer: 'Product Community UZ',
+    price: 90000,
+    capacity: 260,
+    registeredCount: 214,
+    featured: false,
+    startTime: futureTimestamp({ days: 4, hours: 2, minute: 0 }),
+    durationText: '4 soat • Amaliy keys-stadilar',
+    theme: 'seminar',
+    description:
+      'O‘zbekistonning yetakchi raqamli mahsulot menejerlari bilan o‘sish metrikalari, A/B testlar va retention strategiyalari tahlili.',
+    highlights: [
+      'Real mahsulotlarda sinovdan o‘tgan growth-freymvorklar',
+      'Spikerlar bilan ochiq savol-javob va netvorking tanaffusi',
+      'Barcha ishtirokchilarga PDF qo‘llanma va shablonlar',
+    ],
+    agenda: [
+      { time: '14:00', title: 'Mehmonlarni kutib olish va kofe-breyk' },
+      { time: '14:30', title: 'Keynote: Bozor ehtiyojini aniq o‘lchash' },
+      { time: '16:00', title: 'Panel muhokama: Foydalanuvchini ushlab qolish' },
+      { time: '17:15', title: 'Ochiq netvorking va sertifikatlar' },
+    ],
+  },
+  {
+    id: 'evt-uiux-masterklass',
+    title: 'Design Systems & Micro-interactions Master-klassi',
+    category: 'masterklass',
+    categoryLabel: 'Master-klass',
+    format: 'Online',
+    city: 'Online (Zoom + Figma)',
+    venue: 'Jonli efir • Interaktiv xona',
+    speaker: 'Kamola Rahimova (Senior Product Designer)',
+    organizer: 'DesignCraft Academy',
+    price: 0,
+    capacity: 400,
+    registeredCount: 312,
+    featured: false,
+    startTime: futureTimestamp({ days: 1, hours: 3, minute: 0 }),
+    durationText: '2 soat • Jonli Figma amaliyoti',
+    theme: 'masterklass',
+    description:
+      'Figma Variables yordamida moslashuvchan dizayn tizimi yaratish va interfeyslarga jonli mikro-animatsiyalar qo‘shish bo‘yicha amaliy dars.',
+    highlights: [
+      'Tayyor Figma komponentlar kutubxonasi sovg‘a sifatida',
+      'Real portfoliolarni jonli tahlil qilish (Live review)',
+      'Dars yozuvi barcha ro‘yxatdan o‘tganlarga yuboriladi',
+    ],
+    agenda: [
+      { time: '19:00', title: 'Design tokenlar arxitekturasi' },
+      { time: '19:45', title: 'Figma Variables bilan dark/light rejim' },
+      { time: '20:30', title: 'Savol-javob va portfolio tahlili' },
+    ],
+  },
+  {
+    id: 'evt-indie-acoustic',
+    title: 'Akustik Bog‘: Indie & Jazz Kechki Konserti',
+    category: 'konsert',
+    categoryLabel: 'Konsert',
+    format: 'Offline',
+    city: 'Samarqand',
+    venue: 'Silk Road Open Amphitheatre',
+    speaker: 'Sahro Band & Laylo Quintet',
+    organizer: 'Samarkand Cultural Nights',
+    price: 120000,
+    capacity: 350,
+    registeredCount: 288,
+    featured: false,
+    startTime: futureTimestamp({ days: 6, hours: 7, minute: 0 }),
+    durationText: '3 soat • Ochiq osmon ostida',
+    theme: 'konsert',
+    description:
+      'Samarqandning tarixiy muhitida jonli akustik gitara, saksofon va mualliflik qo‘shiqlari kechasi.',
+    highlights: [
+      'Ochiq osmon ostidagi akustik sahna va iliq yoritish',
+      'Mahalliy qahvaxonalar va vinil yarmarkasi',
+      'Erta chiptalar uchun qulay o‘rindiqlar',
+    ],
+    agenda: [
+      { time: '18:00', title: 'Yarmarka va mehmonlarni kutib olish' },
+      { time: '19:00', title: 'Laylo Quintet — Jazz & Soul dasturi' },
+      { time: '20:15', title: 'Sahro Band — Asosiy akustik konsert' },
+    ],
+  },
+  {
+    id: 'evt-startup-networking',
+    title: 'Founder’s Table: Startaplar va Investorlar Uchrashuvi',
+    category: 'networking',
+    categoryLabel: 'Ko‘rgazma & Networking',
+    format: 'Offline',
+    city: 'Toshkent',
+    venue: 'C-Space Yunusobod',
+    speaker: '15+ venchur fondlar va startap asoschilari',
+    organizer: 'UzVenture Club',
+    price: 0,
+    capacity: 120,
+    registeredCount: 104,
+    featured: false,
+    startTime: futureTimestamp({ days: 8, hours: 5, minute: 0 }),
+    durationText: '3 soat • Speed-networking & Pitch',
+    theme: 'networking',
+    description:
+      'Startap asoschilari uchun investorlar oldida 3 daqiqalik pitch qilish, hamkor topish va tajriba almashish maydoni.',
+    highlights: [
+      'Speed-networking formatida 20+ yangi foydali tanishuv',
+      'Pre-seed bosqichidagi loyihalar uchun tezkor fikr-mulohaza',
+      'Kechki furchet va startap stendlari ko‘rgazmasi',
+    ],
+    agenda: [
+      { time: '17:30', title: 'Ro‘yxatdan o‘tish va stendlar ko‘rgazmasi' },
+      { time: '18:15', title: '10 ta tanlangan startapning 3 daqiqalik pitchi' },
+      { time: '19:30', title: 'Investorlar bilan erkin netvorking' },
+    ],
+  },
+  {
+    id: 'evt-frontend-seminar',
+    title: 'Modern React & Performance Engineering Seminari',
+    category: 'seminar',
+    categoryLabel: 'Seminar',
+    format: 'Online',
+    city: 'Online (YouTube Live)',
+    venue: 'Evently Tech Stream',
+    speaker: 'Sardorbek Islomov, Nodirbek Qodirov',
+    organizer: 'JS Tashkent Community',
+    price: 0,
+    capacity: 600,
+    registeredCount: 445,
+    featured: false,
+    startTime: futureTimestamp({ days: 10, hours: 2, minute: 30 }),
+    durationText: '2.5 soat • Texnik ma’ruzalar',
+    theme: 'seminar',
+    description:
+      'Katta hajmli React ilovalarida render tezligini oshirish, bundle hajmini kamaytirish va zamonaviy arxitektura yondashuvlari.',
+    highlights: [
+      'Core Web Vitals ko‘rsatkichlarini 95+ ga chiqarish usullari',
+      'Server Components va caching strategiyalarining amaliy misollari',
+      'GitHub’dagi tayyor benchmark repozitoriyga kirish',
+    ],
+    agenda: [
+      { time: '19:30', title: 'React Profiler bilan sekin komponentlarni topish' },
+      { time: '20:20', title: 'Zamonaviy state boshqaruvi va optimizatsiya' },
+      { time: '21:10', title: 'Jonli kod tahlili va savol-javob' },
+    ],
+  },
+  {
+    id: 'evt-cyber-hackathon',
+    title: 'CyberShield CTF & Security Hackathon',
+    category: 'hackathon',
+    categoryLabel: 'Hackathon',
+    format: 'Offline',
+    city: 'Toshkent',
+    venue: 'INHA University in Tashkent',
+    speaker: 'Kiberxavfsizlik markazi mutaxassislari',
+    organizer: 'CyberUZ Alliance',
+    price: 50000,
+    capacity: 150,
+    registeredCount: 118,
+    featured: false,
+    startTime: futureTimestamp({ days: 14, hours: 1, minute: 0 }),
+    durationText: '24 soat • Capture The Flag',
+    theme: 'hackathon',
+    description:
+      'Veb-xavfsizlik, kriptografiya va tarmoq himoyasi bo‘yicha 24 soatlik Capture The Flag musobaqasi va amaliy seminar.',
+    highlights: [
+      'Real zaifliklar asosida tuzilgan 25+ CTF topshiriqlar',
+      'G‘oliblarga xalqaro sertifikat imtihonlari uchun vaucherlar',
+      'Tungi pitssa va energiya ichimliklari hududi',
+    ],
+    agenda: [
+      { time: '10:00', title: 'Ishtirokchilarni tekshirish va VPN sozlash' },
+      { time: '11:30', title: 'CTF platformasi starti' },
+      { time: 'Ertasi 11:30', title: 'Natijalarni e’lon qilish va taqdirlash' },
+    ],
+  },
+];
